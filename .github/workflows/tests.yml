@@ -15,7 +15,7 @@ env:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -42,7 +42,7 @@ jobs:
         run: echo "Skipping lint for non-code changes."
 
   typecheck:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -66,7 +66,7 @@ jobs:
         run: echo "Skipping typecheck for non-code changes."
 
   tests:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       fail-fast: false
       matrix:
@@ -136,7 +136,7 @@ jobs:
         run: echo "Skipping tests for non-code changes."
 
   build-docs:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       OPENAI_API_KEY: fake-for-tests
     steps:
